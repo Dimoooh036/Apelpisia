@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"_obj_camera_view_methods",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"_obj_camera_view_methods",
+  "parent":{
+    "name":"Script",
+    "path":"folders/Script.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
