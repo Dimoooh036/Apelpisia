@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"obj_companion",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"obj_companion",
+  "parent":{
+    "name":"objects",
+    "path":"folders/flipside_gm/objects.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

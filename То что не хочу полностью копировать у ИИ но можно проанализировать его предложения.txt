@@ -1,0 +1,140 @@
+/*
+draw_sprite(
+    sprite_index,
+    image_index,
+    round(x),
+    round(y)
+);
+*/
+// Рисует спрайт с расширенными параметрами отображения
+draw_sprite_ext(
+    sprite_index,   // Индекс спрайта, который будет нарисован (текущий sprite объекта)
+    image_index,    // Номер кадра анимации спрайта
+    round(x),       // X-координата рисования (округление убирает субпиксельное смещение)
+    round(y),       // Y-координата рисования (фиксирует изображение по пиксельной сетке)
+    image_xscale,   // Масштаб по горизонтали (1 = нормальный размер, -1 = отражение)
+    image_yscale,   // Масштаб по вертикали
+    image_angle,    // Угол поворота спрайта в градусах
+    image_blend,    // Цветовое смешивание (окрашивание спрайта)
+    image_alpha     // Прозрачность (1 = полностью видно, 0 = невидимо)
+);
+
+
+
+
+/// obj_camera Step Event
+
+// настройки камеры
+var smoothing = 0.15; // плавность (HLD стиль)
+var deadzone_w = 100; // ширина мёртвой зоны
+var deadzone_h = 80;  // высота мёртвой зоны
+
+// камера
+var cam_w = camera_get_view_width(view_camera[0]);
+var cam_h = camera_get_view_height(view_camera[0]);
+
+// центр камеры
+var cam_cx = x;
+var cam_cy = y;
+
+// позиция игрока
+var px = obj_player.x;
+var py = obj_player.y;
+
+// проверяем по X
+if (px < cam_cx - deadzone_w/2) {
+    cam_cx = lerp(cam_cx, px + deadzone_w/2, smoothing);
+} else if (px > cam_cx + deadzone_w/2) {
+    cam_cx = lerp(cam_cx, px - deadzone_w/2, smoothing);
+}
+
+// проверяем по Y
+if (py < cam_cy - deadzone_h/2) {
+    cam_cy = lerp(cam_cy, py + deadzone_h/2, smoothing);
+} else if (py > cam_cy + deadzone_h/2) {
+    cam_cy = lerp(cam_cy, py - deadzone_h/2, smoothing);
+}
+
+// ограничение по карте (например, размер 2000x2000)
+var half_w = cam_w / 2;
+var half_h = cam_h / 2;
+cam_cx = clamp(cam_cx, half_w, 2000 - half_w);
+cam_cy = clamp(cam_cy, half_h, 2000 - half_h);
+
+// применяем камеру
+camera_set_view_pos(view_camera[0], cam_cx - half_w, cam_cy - half_h);
+
+
+
+Чтобы камера работала как смесь HLD и Blasphemous, объект **`obj_player`** тоже нужно немного «подготовить», но без глобальных изменений управления. Основная идея: камера реагирует на положение игрока, а игрок двигается как обычно. Главное — правильно передавать **позицию игрока** и управлять его движением, чтобы камера чувствовала инерцию.
+
+---
+
+### 1. Управление игроком
+
+Типичная схема для 8- или 4-направленного движения (HLD):
+
+```gml id="player_movement"
+/// obj_player Step Event
+
+var speed = 4; // скорость игрока
+var hInput = keyboard_check(vk_right) - keyboard_check(vk_left);
+var vInput = keyboard_check(vk_down) - keyboard_check(vk_up);
+
+// нормализуем диагональ
+if (hInput != 0 && vInput != 0) {
+    hInput *= 0.7071;
+    vInput *= 0.7071;
+}
+
+// перемещение
+x += hInput * speed;
+y += vInput * speed;
+
+// направление спрайта (HLD стиль)
+if (hInput != 0 || vInput != 0) {
+    dir = point_direction(0, 0, hInput, vInput);
+}
+```
+
+---
+
+### 2. Связь с камерой
+
+* Камера читает **`obj_player.x`** и **`obj_player.y`**, но игрок не знает про камеру.
+* Если ты используешь **deadzone**, игрок может свободно бегать внутри зоны без движения камеры.
+
+---
+
+### 3. Советы по «чувству Blasphemous» в `obj_player`
+
+1. **Плавные ускорения** (optional):
+
+```gml id="player_smooth"
+var target_hspeed = hInput * speed;
+var target_vspeed = vInput * speed;
+
+hspeed = lerp(hspeed, target_hspeed, 0.2);
+vspeed = lerp(vspeed, target_vspeed, 0.2);
+
+x += hspeed;
+y += vspeed;
+```
+
+* Добавляет небольшую инерцию игроку, как в Blasphemous.
+* Камера с deadzone при этом реагирует плавно, создавая нужный эффект.
+
+2. **Ограничение по карте**:
+
+```gml id="player_clamp"
+x = clamp(x, 0, 2000);
+y = clamp(y, 0, 2000);
+```
+
+* Чтобы игрок не уходил за пределы карты.
+
+---
+
+Если хочешь, я могу сделать **полный рабочий пример `obj_player + obj_camera`**, где **игрок движется как в HLD, а камера ведёт себя как в Blasphemous**, готовый к вставке в проект GMS2.
+
+Хочешь, чтобы я сделал такой пример?

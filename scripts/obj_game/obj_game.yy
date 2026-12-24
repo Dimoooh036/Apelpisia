@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"obj_game",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"obj_game",
+  "parent":{
+    "name":"objects",
+    "path":"folders/flipside_gm/objects.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

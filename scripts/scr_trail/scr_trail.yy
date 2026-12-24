@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_trail",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_trail",
+  "parent":{
+    "name":"scripts",
+    "path":"folders/flipside_gm/scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

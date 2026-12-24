@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"obj_spawn",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"obj_spawn",
+  "parent":{
+    "name":"objects",
+    "path":"folders/flipside_gm/objects.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

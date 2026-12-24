@@ -1,0 +1,27 @@
+Colours
+
+Default - По Умолчанию - FFFFFF - Белый
+Normal Text - Нормальный Текст - C0C0C0 - Светло-Серый
+Keywords - Ключевые Слова - FF7F00 - Ярко-Оранжевый
+Values - Значения - 3DCC9C - Бирюзовый
+Strings - Строки - FFFF00 - Жёлтый
+Comments - Комментарии - 5B995B - Сосново-Еловый
+Constants - Константы - FF0000 - Ярко-Красный
+Builtin Variables - Встроенные переменные - 58E55A - Салатовый
+Object Variables - Переменные объектов - B2B1FF - Сиреневый
+Functions - Функции - FFB871 - Блекло-Оранжевый
+Script Names - Имена скриптов - FFE5CC - Бежевый
+Resource Names - Имена ресурсов - FF99CC - Светло-Розовый
+Enums - Перечисления - B2236B - Малиновый
+Enum Entries - Элементы перечислений - FF8080 - Бледно-Красный
+Macros - Макросы - FF5B5B - Красный
+Local Variables - Локальные переменные - FFF899 - Банановый
+Global Variables - Глобальные переменные - FF7EFF - Розовый
+Static Variables - Статические переменные - 99901E - Грязно-Жёлтый
+Line Number Text - Текст номера строки - 40C3F4 - Голубой
+Read Only Line Numbers - Номера строк только для чтения - 00007F - Тёмно-Синий
+Bookmark Line Numbers - Номера строк закладок - 4C4C4C - Тёмно-Серый
+White Space - Пробелы - 0000FF - Синий
+Obsolete Symbols - Устаревшие символы - 0060FF Голубо-Синий
+Struct Members - Члены структуры - 630460 - Фиолетовый
+Braces - Фигурные скобки - 7F3F00 - Коричневый
