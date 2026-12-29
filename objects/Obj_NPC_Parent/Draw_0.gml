@@ -1,6 +1,9 @@
-draw_self();
+/// @description Draw — рисует самого NPC и значок «можно поговорить» над головой.
 
+draw_self();   // Стандартная отрисовка спрайта этого экземпляра со всеми его трансформациями
+
+// Показываем подсказку Spr_Talk только когда игрок рядом И никакой диалог сейчас не открыт
 if (can_talk && !instance_exists(Obj_Dialog))
 {
-	draw_sprite(Spr_Talk, 0, x, y - 16);
+	draw_sprite(Spr_Talk, 0, x, y - 16);   // Кадр 0 на 16 px выше точки origin NPC
 }

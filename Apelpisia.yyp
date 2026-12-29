@@ -66,6 +66,7 @@
     {"id":{"name":"Obj_Block_Diagonal2","path":"objects/Obj_Block_Diagonal2/Obj_Block_Diagonal2.yy",},},
     {"id":{"name":"Obj_Block","path":"objects/Obj_Block/Obj_Block.yy",},},
     {"id":{"name":"Obj_Camera","path":"objects/Obj_Camera/Obj_Camera.yy",},},
+    {"id":{"name":"Obj_Debug","path":"objects/Obj_Debug/Obj_Debug.yy",},},
     {"id":{"name":"Obj_Dialog","path":"objects/Obj_Dialog/Obj_Dialog.yy",},},
     {"id":{"name":"Obj_Menu","path":"objects/Obj_Menu/Obj_Menu.yy",},},
     {"id":{"name":"Obj_NPC_Parent","path":"objects/Obj_NPC_Parent/Obj_NPC_Parent.yy",},},

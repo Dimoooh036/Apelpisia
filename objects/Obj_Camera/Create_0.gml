@@ -1,18 +1,21 @@
-// ОКНО
-Scr_obj_camera_window_methods();				// функции для F3/F4
-window_scale = calculate_max_window_scale();
-init_window();								// задаёт размер окна И application_surface
+/// @description Create — однократная настройка окна, камеры, переходов и прыжок в главное меню.
+// Obj_Camera имеет флаг persistent = true, поэтому он создаётся в Room_Int и живёт во всех комнатах.
 
-// ВИД
-Scr_Apply_View();							// включает вид: 384x288, порт = окно
+// ===== ОКНО =====
+Scr_obj_camera_window_methods();            // Навешивает на ЭТОТ объект методы для F3/F4 и init_window()
+window_scale = calculate_max_window_scale();// Выбираем самый большой ЦЕЛЫЙ масштаб, который влезет в монитор
+init_window();                              // Задаёт размер окна, центрирует, ресайзит application_surface и ставит GUI = 360x270
 
-target = Obj_Player;						// за кем следим (одна переменная вместо set_target)
-follow_speed = 1;							// плавность 0..1: меньше = мягче
+// ===== ВИД (КАМЕРА) =====
+Scr_Apply_View();                           // Включает view[0]: размер 360x270 (из макросов BASE_W/BASE_H), порт = вся поверхность
 
-x = 0;										// стартовая позиция — любая,
-y = 0;										// правильную выставит Room Start
+target = Obj_Player;                        // За каким объектом следим (смени на другой, чтобы переключить камеру)
+follow_speed = 1;                           // Плавность lerp (0..1): 1 = мгновенная привязка, 0.1..0.2 = мягкое догоняние
+
+x = 0;                                      // Начальная позиция камеры (верхний левый угол комнаты);
+y = 0;                                      // правильная позиция выставится сразу в событии Room Start (Other_4)
 
 // ===== ПЕРЕХОД МЕЖДУ КОМНАТАМИ =====
-Scr_Fade_Init();							// global: state/dir/alpha/speed/room/col/debug
+Scr_Fade_Init();                            // Создаёт global.fade_state / fade_dir / fade_alpha / fade_speed / fade_room / fade_col
 
-room_goto(Room_Menu);						// загрузочный прыжок — оставляем
+room_goto(Room_Menu);                       // Room_Int — техническая комната загрузки, сразу переходим в главное меню

@@ -1,69 +1,32 @@
-/// @description Draw GUI End — кадр в fullscreen + переход между комнатами
+/// @description Draw GUI End (Draw_75) — самый последний слой отрисовки (поверх мира и диалогов).
+// Рисует: 1) рамку в fullscreen (если в комнате нет Obj_Palette_Controller), 2) плашку перехода комнат.
 
-// Полноэкранная Рамка
+// --- 1. Полноэкранный вывод с белой рамкой ---
+// Если в комнате есть Obj_Palette_Controller, он сам рисует application_surface и рамку в Draw_77 (с шейдером).
+// Проверка !instance_exists(...) нужна, чтобы мы не нарисовали кадр второй раз поверх шейдера.
 if (WIN_GET_FULL && !instance_exists(Obj_Palette_Controller)) {
-    draw_clear_alpha(c_black, 1);            // чёрные поля
+    draw_clear_alpha(c_black, 1);            // Заливаем экран непрозрачным чёрным (фон для полос по краям)
 
-    var _x = floor(GUI_W / 2 - APP_W / 2);   // левый верхний угол кадра
-    var _y = floor(GUI_H / 2 - APP_H / 2);
-    draw_surface(APP_SURF, _x, _y);          // сама игра, 1:1
+    var _x = floor(GUI_W / 2 - APP_W / 2);   // Левый край кадра (если GUI = APP, то будет 0)
+    var _y = floor(GUI_H / 2 - APP_H / 2);   // Верхний край кадра
+    draw_surface(APP_SURF, _x, _y);          // Рисуем готовую картинку игры (application_surface) 1:1
 
-    // Рамка: контур в 1 пиксель СНАРУЖИ кадра
-    draw_set_color(c_white);
-    draw_set_alpha(1);
+    // Белая контурная рамка толщиной 1 пиксель СНАРУЖИ игрового кадра
+    draw_set_color(c_white);                 // Ставим белый цвет рисования
+    draw_set_alpha(1);                       // Ставим полную непрозрачность
+    // Последний аргумент true = только контур (outline), false = залитый прямоугольник
     draw_rectangle(_x - 1, _y - 1, _x + APP_W, _y + APP_H, true);
-    draw_set_color(c_white);
+    draw_set_color(c_white);                 // (Избыточно — цвет и так белый)
 }
 
-// Плашка перехода: поверх всего, в ОБОИХ режимах
+// --- 2. Плашка перехода между комнатами (работает и в окне, и в fullscreen) ---
+// Рисуется в Draw GUI End, поэтому плавно накрывает и мир, и Obj_Dialog, и всё остальное.
 if (global.fade_alpha > 0) {
-    draw_set_alpha(global.fade_alpha);
-    draw_set_color(global.fade_col);
-    draw_rectangle(0, 0, GUI_W, GUI_H, false);
+    draw_set_alpha(global.fade_alpha);       // Текущая непрозрачность заливки (0..1)
+    draw_set_color(global.fade_col);         // Цвет заливки (#0D0B14 из Scr_Fade_Init)
+    draw_rectangle(0, 0, GUI_W, GUI_H, false); // Сплошной прямоугольник на весь GUI-экран
+
+    // ОБЯЗАТЕЛЬНО сбрасываем цвет и альфу обратно — иначе следующее событие нарисуется полупрозрачным!
     draw_set_alpha(1);
-    draw_set_color(c_white);
-}
-
-// Отладка: F2 вкл/выкл
-if (global.fade_debug) {
-    // Меню оставило Font_Main (без кириллицы) и своё выравнивание — нормализуем
-    draw_set_font(-1);
-    draw_set_halign(fa_left);
-    draw_set_valign(fa_top);
-    draw_set_color(c_yellow);
-
-    // state + dir свёрнуты в одно читаемое слово
-    var _phase = "idle";
-    if (global.fade_state == 1)
-        _phase = (global.fade_dir == 1) ? "closing" : "opening";
-
-    // комната: во время перехода показываем ещё и цель
-    var _rname = room_get_name(room);
-    if (global.fade_state == 1)
-        _rname += "  ->  " + room_get_name(global.fade_room);
-
-    var _full  = WIN_GET_FULL ? "1" : "0";
-    var _scale = APP_W / BASE_W;
-
-    draw_text(8,  8, "fade  " + _phase
-        + "  alpha=" + string_format(global.fade_alpha, 4, 2));
-    draw_text(8, 22, "room  " + _rname);
-    draw_text(8, 36, "mode  full=" + _full
-        + "  x" + string(_scale)
-        + "  fps=" + string(fps));
-    draw_text(8, 50, "size  GUI " + string(GUI_W) + "x" + string(GUI_H)
-        + "  APP " + string(APP_W) + "x" + string(APP_H));
-    draw_text(8, 64, "view  x=" + string(VIEW_X) + " y=" + string(VIEW_Y));
-	
-	    // Текущий спрайт и скорость Игрока
-    if (instance_exists(Obj_Player)){
-        draw_text(8, 78, "sprite  " + sprite_get_name(Obj_Player.sprite_index)
-            + "  idx=" + string(Obj_Player.image_index));
-
-        var _spd = point_distance(Obj_Player.xprevious, Obj_Player.yprevious,
-                                  Obj_Player.x, Obj_Player.y);
-        draw_text(8, 92, "speed  " + string_format(_spd, 4, 2) + " px/frame");
-    }
-
     draw_set_color(c_white);
 }
